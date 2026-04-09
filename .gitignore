@@ -1,0 +1,104 @@
+# Environment & Secrets - CRITICAL
+.env
+.env.local
+.env.*.local
+*.conf
+credentials.json
+secrets.json
+*.key
+*.pem
+private_*
+
+# API Keys & Sensitive Config
+addons/wp_webhook/services/meta_service_backup.py
+addons/wp_webhook/services/*_secrets.py
+config/api_keys.py
+
+# Python
+__pycache__/
+*.pyc
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.sublime-*
+.project
+.pydevproject
+
+# Odoo specific
+odoo_data/
+pg_data/
+odoo.log
+*.log
+addons/*/static/lib/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+
+# Temporary & Backup files
+*.tmp
+*.bak
+*.swp
+.coverage
+.pytest_cache/
+htmlcov/
+
+# OS files
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node (if using JS build tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Local documentation
+ARCHIVE_*
+TESTING_*
+temp_*
+
+# Sensitive proprietary logic - KEEP PRIVATE
+addons/wp_webhook/services/gemini_service.py
+addons/wp_webhook/services/meta_service.py
+addons/wp_webhook/services/rate_limiter.py
+addons/wp_webhook/services/retry_logic.py
+addons/wp_webhook/services/intent_detection.py
+addons/wp_webhook/models/crm_integration.py
+addons/wp_webhook/models/chat_session.py
+addons/wp_webhook/models/whatsapp_message.py

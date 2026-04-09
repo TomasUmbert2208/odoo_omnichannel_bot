@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_wp_whatsapp_message_tree" model="ir.ui.view">
+        <field name="name">WhatsApp Message List</field>
+        <field name="model">wp_whatsapp.message</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="phone_number"/>
+                <field name="message_type"/>
+                <field name="message_body" widget="text_overflow"/>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="processed"/>
+                <field name="received_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wp_whatsapp_message_form" model="ir.ui.view">
+        <field name="name">WhatsApp Message</field>
+        <field name="model">wp_whatsapp.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_processed" type="object" string="Mark as Processed" class="oe_highlight"/>
+                    <button name="action_retry_processing" type="object" string="Retry Processing"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="message_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="phone_number"/>
+                            <field name="message_type"/>
+                            <field name="channel"/>
+                        </group>
+                        <group>
+                            <field name="received_date"/>
+                            <field name="timestamp"/>
+                            <field name="processed"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="lead_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Message">
+                            <field name="message_body" readonly="1"/>
+                        </page>
+                        <page string="Errors">
+                            <field name="processing_error" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wp_whatsapp_message_search" model="ir.ui.view">
+        <field name="name">WhatsApp Message Search</field>
+        <field name="model">wp_whatsapp.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="phone_number"/>
+                <field name="message_id"/>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <separator/>
+                <filter name="processed" string="Processed" domain="[('processed', '=', True)]"/>
+                <filter name="unprocessed" string="Unprocessed" domain="[('processed', '=', False)]"/>
+                <filter name="errors" string="Processing Errors" domain="[('processing_error', '!=', False)]"/>
+                <separator/>
+                <filter name="text_messages" string="Text" domain="[('message_type', '=', 'text')]"/>
+                <filter name="image_messages" string="Images" domain="[('message_type', '=', 'image')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_phone" string="Phone Number" domain="[]" context="{'group_by': 'phone_number'}"/>
+                    <filter name="group_by_type" string="Message Type" domain="[]" context="{'group_by': 'message_type'}"/>
+                    <filter name="group_by_partner" string="Contact" domain="[]" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_by_date" string="Received Date" domain="[]" context="{'group_by': 'received_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wp_whatsapp_message" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">wp_whatsapp.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_wp_whatsapp_message_tree"/>
+        <field name="search_view_id" ref="view_wp_whatsapp_message_search"/>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                No WhatsApp messages found. New messages will appear here when received.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_wp_whatsapp_message"
+        name="WhatsApp Messages"
+        parent="crm.crm_menu_root"
+        action="action_wp_whatsapp_message"
+        sequence="15"/>
+</odoo>

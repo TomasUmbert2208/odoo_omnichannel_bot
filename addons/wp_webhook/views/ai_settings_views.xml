@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wp_whatsapp_ai_settings_form" model="ir.ui.view">
+        <field name="name">WhatsApp AI Settings Form</field>
+        <field name="model">wp_whatsapp.ai_settings</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp AI Settings">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <p>Configure your WhatsApp Business API credentials and AI settings here.</p>
+                    </div>
+
+                    <h2>Google Gemini AI Configuration</h2>
+                    <group>
+                        <field name="gemini_api_key" widget="password"/>
+                        <field name="gemini_model"/>
+                    </group>
+                    <p class="text-muted">
+                        Get your API key at: <a href="https://aistudio.google.com/app/apikeys" target="_blank">https://aistudio.google.com/app/apikeys</a>
+                    </p>
+                    <button string="Test Gemini Connection" type="object" name="test_gemini_connection" class="oe_link"/>
+
+                    <separator string="AI Behavior"/>
+                    <group>
+                        <field name="system_prompt" nolabel="1"/>
+                    </group>
+
+                    <h2>Meta WhatsApp Configuration</h2>
+                    <group>
+                        <field name="meta_access_token" widget="password"/>
+                        <field name="meta_business_account_id"/>
+                    </group>
+                    <p class="text-muted">
+                        Get credentials from: <a href="https://developers.facebook.com" target="_blank">Facebook Developer Console</a>
+                    </p>
+                    <button string="Test Meta Connection" type="object" name="test_meta_connection" class="oe_link"/>
+
+                </sheet>
+                <footer>
+                    <button string="Save" type="object" name="save_settings" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_wp_whatsapp_ai_settings" model="ir.actions.act_window">
+        <field name="name">WhatsApp AI Settings</field>
+        <field name="res_model">wp_whatsapp.ai_settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_wp_whatsapp_ai_settings_form"/>
+    </record>
+
+    <menuitem
+        id="menu_wp_whatsapp_ai_settings"
+        name="WhatsApp Settings"
+        parent="crm.crm_menu_root"
+        action="action_open_wp_whatsapp_ai_settings"
+        sequence="30"
+    />
+</odoo>

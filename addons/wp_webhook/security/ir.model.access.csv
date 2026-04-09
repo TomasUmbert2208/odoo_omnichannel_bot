@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_whatsapp_message_user,WhatsApp Message User Access,model_wp_whatsapp_message,base.group_user,1,1,1,0
+access_whatsapp_message_admin,WhatsApp Message Admin Access,model_wp_whatsapp_message,base.group_system,1,1,1,1
+access_crm_integration_user,CRM Integration User Access,model_wp_whatsapp_crm_integration,base.group_user,1,1,1,0
+access_crm_integration_admin,CRM Integration Admin Access,model_wp_whatsapp_crm_integration,base.group_system,1,1,1,1
+access_ai_settings_user,AI Settings User Access,model_wp_whatsapp_ai_settings,base.group_user,1,1,1,0
+access_ai_settings_admin,AI Settings Admin Access,model_wp_whatsapp_ai_settings,base.group_system,1,1,1,1
+access_chat_session_user,Chat Session User Access,model_wp_whatsapp_chat_session,base.group_user,1,1,1,0
+access_chat_session_admin,Chat Session Admin Access,model_wp_whatsapp_chat_session,base.group_system,1,1,1,1
+
